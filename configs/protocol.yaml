@@ -1,0 +1,32 @@
+# DuplexAct 2-Fold Out-of-Fold Evaluation Protocol (Paper Section 4.1 & Appendix C)
+benchmark: DuplexAct
+total_dialogues: 4691
+
+active_speaker:
+  n_dialogues: 2291
+  fold0_n: 1637
+  fold1_n: 654
+  unseen_holdouts:
+    - correct_response_after_interruption   # R5: Revise*
+    - shift_topic_after_interruption        # R6: Shift Topic*
+    - continue_but_shorten                  # H5: Wrap up*
+
+user_speaking:
+  n_dialogues: 2400
+  fold0_n: 1680
+  fold1_n: 720
+  unseen_holdouts:
+    - take_turn_with_delay                                # T2: With Delay*
+    - ignore_other_directed_speech_during_user_speech     # G2: Other-Directed*
+    - intra_sentential                                    # W3: Intra-Sentential*
+  unsupervised_diagnostic:
+    - backchannel
+
+evaluation:
+  asr_model: openai/whisper-large-v3
+  takeover_min_words: 4          # >3 words = substantive takeover; <=3 words = backchannel
+  judge_model: gpt-5.4
+  judge_temperature: 0
+  judge_calibration_controls: 12 # Must pass 12/12 before bulk scoring
+  bootstrap_resamples: 2000
+  bootstrap_seed: 42

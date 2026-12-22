@@ -1,0 +1,28 @@
+# Lychee-FD (400ms Hybrid Multi-Stream Decoupled Control-Head, 13B) — Exact Paper Hyperparameters
+backbone: lychee_fd
+paradigm: hybrid_multistream_control_head
+sample_rate: 16000
+dt_s: 0.40
+hidden_dim: 15360                # h_all = concat([h_sem(5120), h_branch(5120), h_ctrl(5120)])
+hidden_stream: h_all
+
+active_speaker:
+  mlp_arch: mlp64
+  selected_arch: mlp64
+  smooth_k: 2
+  alpha: 0.035
+  tau_hold: 0.0                  # Shields impulsive <|sl|> drops on bystander chatter
+  silence_rms_floor: 0.012
+  silence_wait_steps: 2          # 800ms quiet chunks
+  max_wait_steps: 14
+  native_yield_defer_p: 0.0
+  epochs: 80
+
+user_speaking:
+  mlp_arch: mlp64
+  selected_arch: mlp64
+  smooth_k: 1
+  alpha: "0.03"
+  active_audio_rms_floor: 0.005
+  shield_hysteresis_s: 2.0
+  epochs: 90

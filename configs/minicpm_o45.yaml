@@ -1,0 +1,30 @@
+# MiniCPM-o 4.5 (1s Chunk-Interleaved Omni-LLM, 8B) — Exact Paper Hyperparameters
+backbone: minicpm
+paradigm: chunk_interleaved_omni_llm
+sample_rate: 16000
+output_sample_rate: 24000
+dt_s: 1.0
+hidden_dim: 4096
+hidden_stream: h
+
+active_speaker:
+  mlp_arch: mlp256
+  selected_arch: mlp256
+  smooth_k: 1
+  alpha: 0.015
+  alpha_conservative: 0.0
+  tau_hold: null
+  silence_rms_floor: 0.012
+  silence_wait_steps: 2
+  max_wait_steps: 10
+  native_yield_defer_p: 0.20
+  epochs: 80
+
+user_speaking:
+  mlp_arch: mlp64
+  selected_arch: mlp64
+  smooth_k: 1
+  alpha: "0.03"
+  active_audio_rms_floor: 0.005
+  shield_hysteresis_s: 2.0
+  epochs: 90

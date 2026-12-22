@@ -1,0 +1,35 @@
+# Moshi (80ms Audio-Native Dual-Stream LM, 7B) — Exact Paper Hyperparameters
+backbone: moshi
+paradigm: audio_native_dual_stream
+sample_rate: 24000
+frame_s: 0.08
+decision_stride: 5
+dt_s: 0.40
+hidden_dim: 4096
+hidden_stream: h
+
+active_speaker:
+  mlp_arch: mlp64
+  selected_arch: linear          # Objectively selected by Occam's razor (Table 16: 0.9952 vs 0.9806)
+  smooth_k: 2
+  alpha: 0.015
+  tau_hold: 0.3                  # Bidirectional Hold-Floor anti-stall zone
+  anti_stall_overlap_frames: 4
+  anti_stall_pad_streak: 6
+  anti_stall_bias: 12.0
+  anti_stall_cooldown: 4
+  silence_rms_floor: 0.012
+  silence_wait_steps: 6          # 480ms quiet frames
+  max_wait_steps: 75
+  native_yield_defer_p: 0.0
+  epochs: 80
+
+user_speaking:
+  mlp_arch: mlp64
+  selected_arch: mlp64           # +8.8 pts Turn-Taking AUROC over Linear (Table 16)
+  smooth_k: 1
+  alpha: "0.03"
+  wake_bias: 15.0                # Applied to PAD & EPAD in on_text_logits_hook
+  active_audio_rms_floor: 0.005
+  shield_hysteresis_s: 2.0
+  epochs: 90

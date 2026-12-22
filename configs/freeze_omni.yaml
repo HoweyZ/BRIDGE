@@ -1,0 +1,36 @@
+# Freeze-Omni (160ms Modular Qwen2-7B Pipeline, 7B) — Exact Paper Hyperparameters
+backbone: freeze_omni
+paradigm: modular_streaming_pipeline
+sample_rate: 16000
+chunk_s: 0.16
+decision_stride: 2
+dt_s: 0.32
+hidden_dim: 3584
+hidden_stream: h
+
+active_speaker:
+  mlp_arch: mlp64
+  selected_arch: mlp64
+  smooth_k: 3
+  alpha: 0.035
+  alpha_conservative: 0.015
+  tau_hold: 0.0                  # Stay-Speak shields TTS against blind Silero VAD
+  shadow_wake_rms: 0.008
+  shadow_preroll_chunks: 6
+  shadow_idle_chunks: 12
+  silence_rms_floor: 0.012
+  silence_wait_steps: 3          # 480ms quiet chunks
+  max_wait_steps: 35
+  native_yield_defer_p: 0.0
+  epochs: 80
+
+user_speaking:
+  mlp_arch: mlp64
+  selected_arch: mlp64
+  smooth_k: 1
+  alpha: "0.03"
+  symmetric_replacement: true    # Disables dead native predictor_head
+  post_silence_fallback_s: 1.92
+  active_audio_rms_floor: 0.005
+  shield_hysteresis_s: 2.0
+  epochs: 90

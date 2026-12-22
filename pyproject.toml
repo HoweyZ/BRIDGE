@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bridge-duplex"
+version = "1.0.0"
+description = "BRIDGE: Bidirectional Readout Interface for Duplex Gated Execution"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+  {name = "Haoyu Zhang"},
+  {name = "Jiajun Deng"},
+  {name = "Zongxian Yang"},
+  {name = "Zinco J"},
+  {name = "Yifan Zhang"},
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.11",
+  "scikit-learn>=1.3",
+  "torch>=2.1",
+  "pyyaml>=6.0",
+  "librosa>=0.10",
+  "soundfile>=0.12",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["bridge*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

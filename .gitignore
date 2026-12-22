@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Large artifacts, raw datasets, audio, checkpoints
+artifacts/
+data/
+models/
+checkpoints/
+*.wav
+*.flac
+*.mp3
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.npz
+
+# Secrets & environment
+.env
+*.key
+.DS_Store
