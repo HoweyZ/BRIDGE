@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "bridge-duplex"
 version = "1.0.0"
-description = "BRIDGE: Bidirectional Readout Interface for Duplex Gated Execution"
+description = "BRIDGE: Bidirectional Readout Interface for Duplex Gated Execution (arXiv:2612.07578)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -13,6 +13,7 @@ authors = [
   {name = "Haoyu Zhang"},
   {name = "Jiajun Deng"},
   {name = "Zongxian Yang"},
+  {name = "Yulong Chen"},
   {name = "Zinco J"},
   {name = "Yifan Zhang"},
 ]
@@ -26,6 +27,11 @@ dependencies = [
   "soundfile>=0.12",
   "matplotlib>=3.8",
 ]
+
+[project.urls]
+Homepage = "https://howeyz.github.io/bridge/"
+Repository = "https://github.com/HoweyZ/BRIDGE"
+Paper = "https://arxiv.org/abs/2612.07578"
 
 [project.optional-dependencies]
 dev = ["pytest>=7.4"]
