@@ -302,6 +302,19 @@ python visualization/plot_quadrant_user_speaking.py
 
 ---
 
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=howeyz%2Fbridge&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=howeyz/bridge&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=howeyz/bridge&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=howeyz/bridge&type=date&legend=top-left" />
+ </picture>
+</a>
+
+
+
 <a id="citation"></a>
 
 ## 📝 Citation
